@@ -1,0 +1,12 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+
+:root {
+  --color-white: 255 255 255;      /* #FFFFFF */
+  --color-light: 247 247 247;      /* #F7F7F7 */
+  --color-gray: 176 190 197;       /* #B0BEC5 */
+  --color-dark: 69 90 100;         /* #455A64 */
+  --color-black: 38 50 56;         /* #263238 */
+}
