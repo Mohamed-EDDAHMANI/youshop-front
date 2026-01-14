@@ -1,6 +1,8 @@
 "use client";
 import React, { useState } from 'react';
+import { useDispatch } from 'react-redux';
 import { Filter, X, Heart, Star } from 'lucide-react';
+import { addToCart } from '@/store/slices/cartSlice';
 import AuthModal from './AuthModal';
 
 interface Product {
@@ -25,6 +27,7 @@ interface ProductBrowserProps {
 }
 
 const ProductBrowser = ({ products, categories }: ProductBrowserProps) => {
+  const dispatch = useDispatch();
   const [isSidebarOpen, setIsSidebarOpen] = useState(true);
   const [isAuthModalOpen, setIsAuthModalOpen] = useState(false);
   const [selectedCategory, setSelectedCategory] = useState('all');
@@ -35,8 +38,6 @@ const ProductBrowser = ({ products, categories }: ProductBrowserProps) => {
   React.useEffect(() => {
     setPriceRange(prev => maxPrice > prev[1] ? [prev[0], maxPrice] : prev);
   }, [maxPrice]);
-
-  console.log(JSON.stringify(products));
 
   const filteredProducts = products.filter(product => {
     const categoryMatch = selectedCategory === 'all' || product.category === selectedCategory;
@@ -160,7 +161,12 @@ const ProductBrowser = ({ products, categories }: ProductBrowserProps) => {
                     ${product.price}
                   </span>
                   <button 
-                    onClick={() => setIsAuthModalOpen(true)}
+                    onClick={() => dispatch(addToCart({
+                      id: product.id,
+                      name: product.name,
+                      price: product.price,
+                      image: product.image
+                    }))}
                     className="px-6 py-2 rounded-lg text-white font-medium hover:opacity-90 transition-all" 
                     style={{ backgroundColor: '#263238' }}
                   >

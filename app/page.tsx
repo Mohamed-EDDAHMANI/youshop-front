@@ -40,7 +40,6 @@ const HomePage = () => {
     rating: (Math.random() * 2 + 3).toFixed(1) as unknown as number, // Random rating 3.0-5.0
     description: p.description
   }));
-  console.log('products Products:', products);
 
   return (
     <div className="min-h-screen bg-custom-light">

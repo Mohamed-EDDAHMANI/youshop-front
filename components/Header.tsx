@@ -4,6 +4,7 @@ import { ShoppingCart, Search, Globe, MapPin, Menu, User, LogOut } from 'lucide-
 import { useSelector, useDispatch } from 'react-redux';
 import { RootState } from '@/store';
 import { logout } from '@/store/slices/authSlice';
+import { selectCartCount, toggleCart } from '@/store/slices/cartSlice';
 import AuthModal from './AuthModal';
 
 const Header = () => {
@@ -11,6 +12,8 @@ const Header = () => {
   const [authMode, setAuthMode] = useState<'login' | 'register'>('login');
   
   const { user } = useSelector((state: RootState) => state.auth);
+  const cartCount = useSelector((state: RootState) => selectCartCount(state));
+  console.log(user);
   const dispatch = useDispatch();
 
   const openAuth = (mode: 'login' | 'register') => {
@@ -53,9 +56,14 @@ const Header = () => {
               <span className="text-sm">EN</span>
             </button>
 
-            <button className="relative p-2 rounded-lg hover:bg-opacity-10 transition-all text-custom-dark">
+            <button 
+              onClick={() => dispatch(toggleCart())}
+              className="relative p-2 rounded-lg hover:bg-opacity-10 transition-all text-custom-dark"
+            >
               <ShoppingCart className="w-6 h-6" />
-              <span className="absolute -top-1 -right-1 w-5 h-5 rounded-full text-xs text-white flex items-center justify-center bg-custom-black">3</span>
+              {cartCount > 0 && (
+                <span className="absolute -top-1 -right-1 w-5 h-5 rounded-full text-xs text-white flex items-center justify-center bg-custom-black">{cartCount}</span>
+              )}
             </button>
 
             <div className="hidden md:flex items-center space-x-3">
